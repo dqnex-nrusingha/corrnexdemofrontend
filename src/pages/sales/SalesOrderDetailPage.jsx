@@ -48,7 +48,7 @@ const SalesOrderDetailPage = () => {
       setLoading(true);
       setIsEditing(false);
       try {
-        const listRes = await fetch('http://localhost:3000/api/v1/sales-orders');
+        const listRes = await fetch(`${API_BASE_URL}/sales-orders`);
         const listData = await listRes.json();
         setAllSalesOrders(listData);
 
@@ -160,7 +160,7 @@ const SalesOrderDetailPage = () => {
       setConversionError("");
 
       const response = await fetch(
-        "http://localhost:3000/api/v1/manufacturing-orders/from-sales-order",
+        `${API_BASE_URL}/manufacturing-orders/from-sales-order`,
         {
           method: "POST",
           headers: {

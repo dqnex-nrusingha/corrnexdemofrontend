@@ -23,6 +23,10 @@ import {
 } from 'lucide-react';
 
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  'http://localhost:3000/api/v1';
+
 const QuoteDetailPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -33,7 +37,7 @@ const QuoteDetailPage = () => {
   const handleConvertToSO = async () => {
     if (!activeQuote || !activeQuote.id) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/v1/sales-orders/convert-quote/${activeQuote.id}`, {
+      const res = await fetch(`${API_BASE_URL}/sales-orders/convert-quote/${activeQuote.id}`, {
         method: 'POST'
       });
       if (!res.ok) throw new Error('Failed to convert to SO');
@@ -50,7 +54,7 @@ const QuoteDetailPage = () => {
       setLoading(true);
       try {
         // Fetch all quotes for sidebar
-        const listRes = await fetch('http://localhost:3000/api/v1/quotes');
+        const listRes = await fetch(`${API_BASE_URL}/quotes`);
         const listData = await listRes.json();
         if (listData.success) {
           setAllQuotes(listData.data);
@@ -59,7 +63,7 @@ const QuoteDetailPage = () => {
         // Fetch specific quote details
         const currentId = id === 'new' ? (listData.data[0]?.id || 1) : id;
         if (currentId) {
-          const detailRes = await fetch(`http://localhost:3000/api/v1/quotes/${currentId}`);
+          const detailRes = await fetch(`${API_BASE_URL}/quotes/${currentId}`);
           const detailData = await detailRes.json();
           if (detailData.success) {
             setActiveQuote(detailData.data);

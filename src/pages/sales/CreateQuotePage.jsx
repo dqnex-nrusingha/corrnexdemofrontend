@@ -32,6 +32,10 @@ const cleanDecimal = (v) => {
   return rest.length ? `${i}.${rest.join('').slice(0, 2)}` : i;
 };
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  'http://localhost:3000/api/v1';
+
 const CreateQuotePage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -61,7 +65,7 @@ const CreateQuotePage = () => {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/v1/customers');
+        const res = await fetch(`${API_BASE_URL}/customers`);
         const data = await res.json();
         if (data.success && data.data) {
           setCustomers(data.data);
@@ -104,7 +108,7 @@ const CreateQuotePage = () => {
 
     const loadQuote = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/v1/quotes/${id}`);
+        const res = await fetch(`${API_BASE_URL}/quotes/${id}`);
         const json = await res.json();
         if (!json.success) {
           alert(json.message || 'Failed to load quote');
@@ -225,7 +229,7 @@ const CreateQuotePage = () => {
       setErrors(specErrors);
       if (Object.keys(specErrors).length > 0) return;
 
-      const response = await fetch('http://localhost:3000/api/v1/quotes/calculate-board', {
+      const response = await fetch(`${API_BASE_URL}/quotes/calculate-board`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ length, width, height, qty: quantity, ply: plyType, topGsm: topPaperGsm, linerGsm: linerGsm, fluteGsm: fluteGsm, paperType, topBf: topPaperBf, linerBf: linerBf, fluteBf: fluteBf })
@@ -329,8 +333,8 @@ const CreateQuotePage = () => {
       };
 
       const url = isEditMode
-        ? `http://localhost:3000/api/v1/quotes/${id}`
-        : 'http://localhost:3000/api/v1/quotes';
+        ? `${API_BASE_URL}/quotes/${id}`
+        : `${API_BASE_URL}/quotes`;
 
       const response = await fetch(url, {
         method: isEditMode ? 'PUT' : 'POST',
@@ -425,8 +429,8 @@ const CreateQuotePage = () => {
       };
 
       const url = isEditMode
-        ? `http://localhost:3000/api/v1/quotes/${id}`
-        : 'http://localhost:3000/api/v1/quotes';
+        ? `${API_BASE_URL}/quotes/${id}`
+        : `${API_BASE_URL}/quotes`;
 
       const response = await fetch(url, {
         method: isEditMode ? 'PUT' : 'POST',
