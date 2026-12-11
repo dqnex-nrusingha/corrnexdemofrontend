@@ -68,8 +68,6 @@ const BillDetailPage = () => {
 
         const result = await getBillById(id);
 
-        console.log("Bill Detail API:", result);
-
         setBill(result.data);
 
       } catch (err) {
@@ -106,8 +104,6 @@ const BillDetailPage = () => {
       try {
 
         const result = await getAllBills();
-
-        console.log("All Bills API:", result);
 
         setBills(
           Array.isArray(result.data)
@@ -193,49 +189,49 @@ const BillDetailPage = () => {
             Bill View
           </h2>
 
-          <div className="flex items-center gap-0">
-
-            {/* Step 1: Procurement */}
+                    {/* Stepper: starts at the middle, ends at the right */}
+          <div className="w-1/2 flex items-start">
+            {/* Step 1: Procurement (completed) */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <Check className="w-4 h-4" strokeWidth={3} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-bold text-green-600">Procurement</span>
+              <span className="text-[10px] md:text-[11px] font-bold text-green-600 whitespace-nowrap">Procurement</span>
             </div>
 
-            {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-green-400 -ml-4 -mr-4 mb-4 z-0" />
+            {/* Line (completed) */}
+            <div className="flex-1 h-[2px] bg-green-400 mt-[15px] -mx-2 md:-mx-4" />
 
-            {/* Step 2: Purchase order */}
+            {/* Step 2: Purchase order (completed) */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <Check className="w-4 h-4" strokeWidth={3} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-bold text-green-600">Purchase order</span>
+              <span className="text-[10px] md:text-[11px] font-bold text-green-600 whitespace-nowrap">Purchase order</span>
             </div>
 
-            {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-green-400 -ml-4 -mr-4 mb-4 z-0" />
+            {/* Line (completed) */}
+            <div className="flex-1 h-[2px] bg-green-400 mt-[15px] -mx-2 md:-mx-4" />
 
-            {/* Step 3: Bill */}
+            {/* Step 3: Bill (active) */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] text-center leading-tight">Bill</span>
+              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] whitespace-nowrap">Bill</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 4: Payment */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <HandCoins className="w-4 h-4" strokeWidth={2} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Payment</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Payment</span>
             </div>
           </div>
         </div>
@@ -636,114 +632,6 @@ const BillDetailPage = () => {
 
                   </div>
 
-                </div>
-
-              </div>
-              {/* Journal Section */}
-              <div className="mt-2 pt-2 border-t border-gray-100/60">
-
-                {/* Tabs */}
-                <div className="flex space-x-6 border-b border-gray-100 mb-2 px-2">
-                  <div className="relative pb-1">
-                    <button className="text-[12px] font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8]">
-                      Journal
-                    </button>
-
-                    <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8]"></div>
-                  </div>
-                </div>
-
-                {/* Journal Card */}
-                <div className="bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden">
-
-                  {/* Banner */}
-                  <div className="bg-gradient-to-r from-[#fbe3de] via-[#f0e8f7] to-[#e4e6f9] px-4 py-1.5 border-b border-gray-100">
-                    <span className="text-[11px] text-gray-700">
-                      Amount Is Displayed In Your Base Currency{" "}
-                      <span className="font-bold text-[#1a233a]">
-                        INR
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Expense */}
-                  <div className="p-0">
-
-                    <div className="px-4 py-1.5 border-b border-gray-100 bg-white">
-                      <h4 className="text-[13px] font-bold text-[#1a233a]">
-                        Expense
-                      </h4>
-                    </div>
-
-                    <table className="w-full text-left">
-
-                      <thead className="border-b border-gray-100 bg-gray-50/50">
-                        <tr>
-                          <th className="px-4 py-1.5 text-[11px] font-bold text-[#1a233a]">
-                            Account
-                          </th>
-
-                          <th className="px-4 py-1.5 text-[11px] font-bold text-[#1a233a]">
-                            Debit
-                          </th>
-
-                          <th className="px-4 py-1.5 text-[11px] font-bold text-[#1a233a]">
-                            Credit
-                          </th>
-                        </tr>
-                      </thead>
-
-                      <tbody className="divide-y divide-gray-50">
-
-                        <tr>
-                          <td className="px-4 py-1.5 text-[11px] font-medium text-[#1a233a]">
-                            Materials
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] font-medium text-[#1a233a]">
-                            4,67,254.00
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] text-gray-400">
-                            0.00
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td className="px-4 py-1.5 text-[11px] font-medium text-[#1a233a]">
-                            Undeposited Funds
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] text-gray-400">
-                            0.00
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] text-gray-500 font-medium">
-                            4,67,254.00
-                          </td>
-                        </tr>
-
-                      </tbody>
-
-                      <tfoot className="border-t border-gray-200 bg-gray-50/30">
-                        <tr>
-                          <td className="px-4 py-1.5 text-[12px] font-bold text-[#1a233a]">
-                            Total
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] font-bold text-[#1a233a]">
-                            4,67,254.00
-                          </td>
-
-                          <td className="px-4 py-1.5 text-[11px] font-bold text-[#1a233a]">
-                            4,67,254.00
-                          </td>
-                        </tr>
-                      </tfoot>
-
-                    </table>
-
-                  </div>
                 </div>
 
               </div>

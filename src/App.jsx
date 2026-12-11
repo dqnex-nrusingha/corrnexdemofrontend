@@ -14,6 +14,8 @@ import QuotesPage from './pages/sales/QuotesPage';
 import InvoicesPage from './pages/sales/InvoicesPage';
 import CreateInvoicePage from './pages/sales/CreateInvoicePage';
 import InvoiceDetailPage from './pages/sales/InvoiceDetailPage';
+import PaymentsPage from "./pages/sales/PaymentsPage";
+import PaymentDetailPage from "./pages/sales/PaymentDetailPage";
 import VendorsPage from './pages/vendors/VendorsPage';
 import CreateVendorPage from './pages/vendors/CreateVendorPage';
 import VendorDetailsPage from './pages/vendors/VendorDetailsPage';
@@ -96,6 +98,8 @@ function App() {
                 <Route path="sales/invoices" element={<InvoicesPage />} />
                 <Route path="sales/invoices/new" element={<CreateInvoicePage />} />
                 <Route path="sales/invoices/:id" element={<InvoiceDetailPage />} />
+                <Route path="/sales/payments" element={<PaymentsPage />} />
+                <Route path="/sales/payments/:id" element={<PaymentDetailPage />} />
               </Route>
 
               {/* Vendor Routes */}

@@ -95,6 +95,7 @@ const CreateQuotePage = () => {
   const [fluteBf, setFluteBf] = useState('');
 
   const [materialAvailabilityData, setMaterialAvailabilityData] = useState([]);
+  const [nearestAlternatives, setNearestAlternatives] = useState([]);
 
   useEffect(() => {
     if (!isEditMode) return;
@@ -250,6 +251,7 @@ const CreateQuotePage = () => {
         } else {
           setMaterialAvailabilityData([]);
         }
+        setNearestAlternatives(data.data.nearestAlternatives || []);
 
         if (data.data.weight) {
           setBoxWeight(`${data.data.weight.grossWeightKg} kg`);
@@ -955,11 +957,14 @@ const CreateQuotePage = () => {
                       <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
                         <td className="py-3 px-4 text-[13px] text-[#1a233a] font-medium">{mat.itemCode}</td>
                         <td className="py-3 px-4 text-[13px] text-[#1a233a]">{mat.itemName}</td>
-                        <td className="py-3 px-4 text-[13px] text-gray-600">{mat.totalWeight} kg</td>
+                        <td className="py-3 px-4 text-[13px] text-gray-600">{mat.indicator === 'NA' ? '-' : `${mat.totalWeight} kg`}</td>
                         <td className="py-3 px-4 text-[13px] font-semibold text-[#1a233a]">{mat.requiredWeight} kg</td>
                         <td className="py-3 px-4 text-[13px]">
-                          <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${mat.indicator === 'Green' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#fee2e2] text-[#991b1b]'}`}>
-                            {mat.indicator === 'Green' ? 'Available' : 'Shortage'}
+                          <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${mat.indicator === 'Green' ? 'bg-[#dcfce7] text-[#166534]'
+                            : mat.indicator === 'NA' ? 'bg-[#f3f4f6] text-[#4b5563]'
+                              : 'bg-[#fee2e2] text-[#991b1b]'
+                            }`}>
+                            {mat.indicator === 'Green' ? 'Available' : mat.indicator === 'NA' ? 'Not available' : 'Shortage'}
                           </span>
                         </td>
                       </tr>
@@ -973,6 +978,48 @@ const CreateQuotePage = () => {
                   )}
                 </tbody>
               </table>
+              {nearestAlternatives.length > 0 && (
+                <div className="mt-5">
+                  <h4 className="text-[15px] font-bold text-[#1a233a]">Nearest Available Options</h4>
+                  <p className="text-xs text-gray-400 mt-1 mb-3">
+                    No exact stock match was found for some layers. These are the closest items in inventory.
+                  </p>
+                  <div className="overflow-x-auto border border-amber-200 rounded-lg">
+                    <table className="w-full text-left border-collapse bg-white">
+                      <thead className="bg-amber-50">
+                        <tr className="border-b border-amber-200">
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Layer</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Needed</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Item Code</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Item Name</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">GSM / BF</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">In Stock</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Required</th>
+                          <th className="py-3 px-4 text-[12px] font-bold text-gray-700">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {nearestAlternatives.map((alt, idx) => (
+                          <tr key={idx} className="border-b border-gray-100">
+                            <td className="py-3 px-4 text-[13px] font-semibold text-[#1a233a]">{alt.role}</td>
+                            <td className="py-3 px-4 text-[13px] text-gray-600">{alt.requestedSpec}</td>
+                            <td className="py-3 px-4 text-[13px] text-[#1a233a] font-medium">{alt.itemCode}</td>
+                            <td className="py-3 px-4 text-[13px] text-[#1a233a]">{alt.itemName}</td>
+                            <td className="py-3 px-4 text-[13px] text-gray-600">{alt.gsm} / {alt.bf}</td>
+                            <td className="py-3 px-4 text-[13px] text-gray-600">{alt.totalWeight} kg</td>
+                            <td className="py-3 px-4 text-[13px] font-semibold text-[#1a233a]">{alt.requiredWeight} kg</td>
+                            <td className="py-3 px-4 text-[13px]">
+                              <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold ${alt.sufficient ? 'bg-[#fef3c7] text-[#92400e]' : 'bg-[#fee2e2] text-[#991b1b]'}`}>
+                                {alt.sufficient ? 'Closest - enough stock' : 'Closest - low stock'}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -1203,7 +1250,7 @@ const CreateQuotePage = () => {
                           <h5 className="text-[14px] font-bold text-[#1a233a]">{mat.itemName || mat.itemCode}</h5>
                           <span className={`px-2 py-1 rounded text-[11px] font-bold ${mat.indicator === 'Green' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#fee2e2] text-[#991b1b]'
                             }`}>
-                            {mat.indicator === 'Green' ? 'Available' : 'Shortage'}
+                            {mat.indicator === 'Green' ? 'Available' : mat.indicator === 'NA' ? 'Not available' : 'Shortage'}
                           </span>
                         </div>
                         <div className="flex justify-between">

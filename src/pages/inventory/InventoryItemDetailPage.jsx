@@ -93,6 +93,10 @@ const InventoryItemDetailPage = () => {
   }
 
   const { item, spec } = itemDetail;
+    const opening = Number(item.openingStock || 0);
+  const committed = Number(item.committedStock || 0);
+  const onHand = opening - committed;
+  const fmt = (n) => n.toFixed(3);
 
   return (
     <main className="flex-1 overflow-hidden bg-[#f4f7fb] flex flex-col relative p-1.5 gap-1.5">
@@ -353,7 +357,7 @@ const InventoryItemDetailPage = () => {
                   <div className="bg-gradient-to-br from-[#fff5f0] via-[#fdf5fb] to-[#f4f2ff] rounded-xl border border-purple-100 shadow-sm p-5 flex flex-col">
                     <div className="border-b border-gray-300/40 pb-3 mb-3">
                       <h3 className="text-[17px] font-bold text-gray-900">
-                        Available Stock : <span className="bg-gradient-to-r from-[#ff7a59] to-[#6366f1] bg-clip-text text-transparent">{item.openingStock || '0.00'} {item.unit}</span>
+                        Available Stock : <span className="bg-gradient-to-r from-[#ff7a59] to-[#6366f1] bg-clip-text text-transparent">{fmt(onHand)} {item.unit}</span>
                       </h3>
                     </div>
 
@@ -363,15 +367,15 @@ const InventoryItemDetailPage = () => {
                       <div className="flex-1 space-y-5 relative pr-5 before:absolute before:right-0 before:top-1 before:bottom-1 before:w-[3px] before:bg-gradient-to-b before:from-[#ff9a9e] before:via-[#eeb3e6] before:to-[#a1c4fd] before:rounded-full">
                         <div className="flex justify-between">
                           <span className="text-[12px] font-medium text-gray-500">Opening Stock</span>
-                          <span className="text-[13px] font-bold text-gray-900">{item.openingStock || '0.00'}</span>
+                          <span className="text-[13px] font-bold text-gray-900">{fmt(opening)}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-[12px] font-medium text-gray-500">Stock On Hand</span>
-                          <span className="text-[13px] font-bold text-gray-900">{item.openingStock || '0.00'}</span>
+                          <span className="text-[13px] font-bold text-gray-900">{fmt(onHand)}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-[12px] font-medium text-gray-500">Committed Stock</span>
-                          <span className="text-[13px] font-bold text-gray-900">0.00</span>
+                          <span className="text-[13px] font-bold text-gray-900">{fmt(committed)}</span>
                         </div>
                       </div>
 

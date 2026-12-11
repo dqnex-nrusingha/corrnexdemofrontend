@@ -248,41 +248,21 @@ const CustomerDetailsPage = () => {
     useEffect(() => {
 
         if (!customerId) {
-            console.log('No customerId found');
             return;
         }
 
         const loadCustomer = async () => {
-
-            console.log(
-                '1. Starting customer load:',
-                customerId
-            );
 
             try {
 
                 setLoadingCustomer(true);
                 setError(null);
 
-                console.log(
-                    '2. Calling getCustomerDetails...'
-                );
-
                 const result =
                     await getCustomerDetails(customerId);
 
-                console.log(
-                    '3. Customer API completed:',
-                    result
-                );
-
                 const data =
                     result.data || {};
-
-                console.log(
-                    '4. Customer data:',
-                    data
-                );
 
                 setCustomer(
                     data.customer || data
@@ -310,7 +290,7 @@ const CustomerDetailsPage = () => {
             } catch (err) {
 
                 console.error(
-                    '5. Customer details error:',
+                    'Customer details error:',
                     err
                 );
 
@@ -320,10 +300,6 @@ const CustomerDetailsPage = () => {
                 );
 
             } finally {
-
-                console.log(
-                    '6. Customer loading finished'
-                );
 
                 setLoadingCustomer(false);
             }

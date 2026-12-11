@@ -92,9 +92,6 @@ const PurchaseOrderDetailPage = () => {
 
         const result = await getPurchaseOrderById(id);
 
-        console.log('Purchase Order Detail API Response:', result);
-
-
 
         // * ============================================================
         // * NORMALIZE PURCHASE ORDER RESPONSE
@@ -123,8 +120,6 @@ const PurchaseOrderDetailPage = () => {
         if (vendorId) {
           try {
             const vendorResult = await getVendorDetails(vendorId);
-
-            console.log('Vendor Details API Response:', vendorResult);
 
             const vendorData =
               vendorResult?.data ||
@@ -476,50 +471,49 @@ const PurchaseOrderDetailPage = () => {
             Purchase Order View
           </h2>
 
-          <div className="flex items-center gap-0">
-            {/* Step 1: Procurement */}
+                    {/* Stepper: starts at the middle, ends at the right */}
+          <div className="w-1/2 flex items-start">
+            {/* Step 1: Procurement (completed) */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-green-400 ring-2 ring-green-100 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <Check className="w-4 h-4" strokeWidth={3} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-bold text-green-600">Procurement</span>
+              <span className="text-[10px] md:text-[11px] font-bold text-green-600 whitespace-nowrap">Procurement</span>
             </div>
 
-            {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-green-400 -ml-4 -mr-4 mb-4 z-0" />
+            {/* Line (completed) */}
+            <div className="flex-1 h-[2px] bg-green-400 mt-[15px] -mx-2 md:-mx-4" />
 
-            {/* Step 2: Purchase order */}
+            {/* Step 2: Purchase order (active) */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                 </svg>
               </div>
-              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] text-center leading-tight">Purchase order</span>
+              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] whitespace-nowrap">Purchase order</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 3: Bill */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
+                <FileText className="w-4 h-4" strokeWidth={2} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Bill</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Bill</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 4: Payment */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <HandCoins className="w-4 h-4" strokeWidth={2} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Payment</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Payment</span>
             </div>
           </div>
         </div>

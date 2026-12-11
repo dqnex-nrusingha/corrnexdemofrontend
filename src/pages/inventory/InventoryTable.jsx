@@ -206,7 +206,7 @@ const InventoryTable = ({ selectedCategory = '' }) => {
                 itemValue = Number(item.purPrice).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
               }
 
-              const weight = `${Number(item.openingStock || 0)} ${item.unit || ''}`;
+              const weight = `${Number(item.openingStock || 0) - Number(item.committedStock || 0)} ${item.unit || ''}`;
               const pres = {
                 id: item.invItemId,
                 itemName: `${item.itemName} (${item.itemCode})`,
@@ -224,9 +224,8 @@ const InventoryTable = ({ selectedCategory = '' }) => {
               return (
                 <React.Fragment key={pres.id}>
                   <tr
-                    className={`border-b border-gray-100 hover:bg-gray-50/50 transition-colors text-[13px] ${
-                      selectedIds.includes(pres.id) ? 'bg-blue-50/50' : ''
-                    }`}
+                    className={`border-b border-gray-100 hover:bg-gray-50/50 transition-colors text-[13px] ${selectedIds.includes(pres.id) ? 'bg-blue-50/50' : ''
+                      }`}
                   >
                     <td className="py-3 pl-4 pr-2 w-[72px]">
                       <div className="flex items-center gap-3">

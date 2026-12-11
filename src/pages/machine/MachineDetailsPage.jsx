@@ -377,12 +377,6 @@ const MachineDetailsPage = () => {
           await getMachineDetails(id);
 
 
-        console.log(
-          'Machine details response:',
-          response
-        );
-
-
         const machineData =
           response?.data ??
           response?.machine ??
@@ -456,12 +450,6 @@ const MachineDetailsPage = () => {
           await getMachineList();
 
 
-        console.log(
-          'Machine list response:',
-          response
-        );
-
-
         const machineList =
           response?.data ??
           response?.machines ??
@@ -528,12 +516,6 @@ const MachineDetailsPage = () => {
 
         const response =
           await getMachineMaintenance(machineId);
-
-
-        console.log(
-          'Machine maintenance response:',
-          response
-        );
 
 
         const data =
@@ -622,12 +604,6 @@ const MachineDetailsPage = () => {
             machineId,
             utilizationPeriod
           );
-
-
-        console.log(
-          'Machine utilization response:',
-          response
-        );
 
 
         const data =
@@ -1891,7 +1867,7 @@ const MachineDetailsPage = () => {
           LEFT SIDEBAR
       ====================================================== */}
 
-      <div className="w-full lg:w-[260px] shrink-0 flex flex-col bg-white rounded-[20px] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="w-[260px] shrink-0 flex flex-col bg-white rounded-[20px] shadow-sm border border-gray-100 overflow-hidden">
 
         <div className="p-3 pb-2">
 

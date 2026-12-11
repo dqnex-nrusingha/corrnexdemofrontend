@@ -362,7 +362,6 @@ const ManufacturingOrderDetailsPage = () => {
                 <h2 className="text-[22px] font-bold tracking-tight bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8] bg-clip-text text-transparent">
                   {valueOrDash(order?.manufacturing_order_number)}
                 </h2>
-                {valueOrDash(details.status || order?.status)}
               </div>
               <div className="flex items-center space-x-3">
                 <button className="w-9 h-9 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-full flex items-center justify-center text-gray-600 transition-colors shadow-sm">

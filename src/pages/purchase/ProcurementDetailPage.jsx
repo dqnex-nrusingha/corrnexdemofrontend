@@ -50,50 +50,51 @@ const ProcurementDetailPage = () => {
             PO View
           </h2>
 
-          <div className="flex items-center gap-0">
+          {/* Stepper: starts at the middle, ends at the right */}
+          <div className="w-1/2 flex items-start">
             {/* Step 1: Procurement */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff7a59] via-[#d54a88] to-[#402de8] ring-2 ring-pink-50 text-white flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
               </div>
-              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] text-center leading-tight">Procurement</span>
+              <span className="text-[10px] md:text-[11px] font-semibold text-[#1a233a] whitespace-nowrap">Procurement</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 2: Purchase order */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <Check className="w-4 h-4" strokeWidth={3} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Purchase order</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Purchase order</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 3: Bill */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Bill</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Bill</span>
             </div>
 
             {/* Line */}
-            <div className="w-6 md:w-10 h-[2px] bg-gray-200 -ml-4 -mr-4 mb-4 z-0" />
+            <div className="flex-1 h-[2px] bg-gray-200 mt-[15px] -mx-2 md:-mx-4" />
 
             {/* Step 4: Payment */}
             <div className="flex flex-col items-center flex-shrink-0 w-16 md:w-20">
-              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center font-semibold mb-1 z-10 relative shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 flex items-center justify-center mb-1 z-10 relative shadow-sm">
                 <HandCoins className="w-4 h-4" strokeWidth={2} />
               </div>
-              <span className="text-[10px] md:text-[11px] font-medium text-gray-500">Payment</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-gray-500 whitespace-nowrap">Payment</span>
             </div>
           </div>
         </div>
@@ -310,7 +311,7 @@ const ProcurementDetailPage = () => {
                   <div className="px-4 pt-4 pb-2 mx-1 border-b border-gray-200">
                     <h3 className="text-[15px] font-bold tracking-wide bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8] bg-clip-text text-transparent inline-block">Calculation</h3>
                   </div>
-                  
+
                   <div className="p-5 overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
@@ -376,7 +377,7 @@ const ProcurementDetailPage = () => {
                       Customer Requested Timely Delivery With Secure Packaging And Prior Dispatch Confirmation.
                     </p>
                   </div>
-                  
+
                   {/* Divider */}
                   <div className="w-auto mx-5 lg:mx-0 lg:w-[2px] h-[1px] lg:h-auto bg-pink-200/60 lg:my-0 rounded-full"></div>
 

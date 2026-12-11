@@ -42,6 +42,7 @@ const SalesOrderDetailPage = () => {
   const [shipmentDate, setShipmentDate] = useState('');
   const [savingDates, setSavingDates] = useState(false);
   const [shippingAddressEdit, setShippingAddressEdit] = useState('');
+  const [createdMO, setCreatedMO] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -183,11 +184,7 @@ const SalesOrderDetailPage = () => {
 
       const mo = result.data;
 
-      alert(
-        `Manufacturing Order ${mo.manufacturing_order_number} created successfully.`
-      );
-
-      navigate("/production");
+      setCreatedMO(mo.manufacturing_order_number);
     } catch (error) {
       setConversionError(error.message);
     } finally {
@@ -701,6 +698,22 @@ const SalesOrderDetailPage = () => {
 
         </div>
       </div>
+      {createdMO && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
+            <h3 className="text-[16px] font-bold text-[#1a233a] mb-2">Manufacturing Order Created</h3>
+            <p className="text-[13px] text-gray-500 mb-5">
+              {createdMO} has been created successfully.
+            </p>
+            <button
+              onClick={() => navigate('/production')}
+              className="px-6 py-1.5 rounded-lg bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8] text-white text-[13px] font-bold"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 };

@@ -29,17 +29,57 @@ const QuoteDetailPage = () => {
   const [allQuotes, setAllQuotes] = useState([]);
   const [activeQuote, setActiveQuote] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showNoStock, setShowNoStock] = useState(false);
+  const [createdSO, setCreatedSO] = useState(null);
 
   const handleConvertToSO = async () => {
     if (!activeQuote || !activeQuote.id) return;
+    const API = 'http://localhost:3000/api/v1';
+
     try {
-      const res = await fetch(`http://localhost:3000/api/v1/sales-orders/convert-quote/${activeQuote.id}`, {
-        method: 'POST'
+      // 1. Check stock
+      const checkRes = await fetch(`${API}/quotes/${activeQuote.id}/stock-check`);
+      const check = await checkRes.json();
+      if (!check.success) throw new Error(check.message || 'Stock check failed');
+
+      const { status, allocations } = check.data;
+
+      // 2a. Not enough stock -> block
+      if (status === 'UNAVAILABLE') {
+        setShowNoStock(true);
+        return;
+      }
+
+      // 2b. Only nearest material available -> disclaimer
+      let allowSubstitute = false;
+      if (status === 'PARTIAL') {
+        const lines = allocations
+          .filter((a) => a.substituted)
+          .map((a) => `• ${a.role}: ${a.itemName} (needs ${a.required} kg, stock ${a.stock} kg)`)
+          .join('\n');
+        const proceed = window.confirm(
+          `The exact material is not in stock. The closest available item will be used:\n\n${lines}\n\nDo you want to proceed?`
+        );
+        if (!proceed) return;
+        allowSubstitute = true;
+      }
+
+      // 3. Deduct stock from inventory
+      const dedRes = await fetch(`${API}/quotes/${activeQuote.id}/deduct-stock`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ allowSubstitute }),
+      });
+      const ded = await dedRes.json();
+      if (!ded.success) throw new Error(ded.message || 'Could not deduct stock');
+
+      // 4. Convert to Sales Order (your existing call)
+      const res = await fetch(`${API}/sales-orders/convert-quote/${activeQuote.id}`, {
+        method: 'POST',
       });
       if (!res.ok) throw new Error('Failed to convert to SO');
       const result = await res.json();
-      alert('Sales Order Created!');
-      navigate(`/sales/order/${result.data.salesOrderId}`);
+      setCreatedSO(result.data.salesOrderId);
     } catch (e) {
       alert(e.message);
     }
@@ -477,6 +517,38 @@ const QuoteDetailPage = () => {
           </div>
         </div>
       </div>
+      {showNoStock && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
+            <h3 className="text-[16px] font-bold text-[#1a233a] mb-2">Not enough stock</h3>
+            <p className="text-[13px] text-gray-500 mb-5">
+              There is not enough stock to convert this quote to a Sales Order.
+            </p>
+            <button
+              onClick={() => setShowNoStock(false)}
+              className="px-6 py-1.5 rounded-lg bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8] text-white text-[13px] font-bold"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+      {createdSO && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
+            <h3 className="text-[16px] font-bold text-[#1a233a] mb-2">Sales Order Created</h3>
+            <p className="text-[13px] text-gray-500 mb-5">
+              The quote has been converted to a Sales Order.
+            </p>
+            <button
+              onClick={() => navigate(`/sales/order/${createdSO}`)}
+              className="px-6 py-1.5 rounded-lg bg-gradient-to-r from-[#ff7a59] via-[#d54a88] to-[#402de8] text-white text-[13px] font-bold"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 };
